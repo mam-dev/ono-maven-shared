@@ -1,6 +1,6 @@
 # 1-and-1 :: FOSS Libraries useable by Apache Maven
 
-* Currently some code is smeared and repeated in several plugins.
+* Currently, some code is smeared and repeated in several plugins.
 * Try to consolidate this in here.
 
 [![Build Status](https://travis-ci.org/1and1/ono-maven-shared.svg?branch=master)](https://travis-ci.org/1and1/ono-maven-shared)
@@ -56,43 +56,42 @@ Build and test with JDK 17 or newer. The library is compiled for Java 8 compatib
   retrieves the number from Artifactory and sets the `releaseVersion` to the next number. The next 
   `developmentVersion` always stays the same until you change it yourself in the source. 
 * When your SNAPSHOT version is bigger than the latest release version in Artifactory, it restarts with 0.
-* Additionally the [maven-release-plugin arguments](http://maven.apache.org/maven-release/maven-release-plugin/prepare-mojo.html#arguments)
+* Additionally, the [maven-release-plugin arguments](http://maven.apache.org/maven-release/maven-release-plugin/prepare-mojo.html#arguments)
   are extended with `-DONOArtifactoryVersionPolicy.latest=LATEST_FOUND_RELEASE` and as of 2.5 `-DONOCurrentVersion=LATEST_FOUND_RELEASE`.
 * As of version 2.4, you may provide a property `artifactory-version-policy-server-id` which is used for
   retrieving your credentials from `~/.m2/settings.xml`. This only works with plain text or 
   [centrally secure passwords](https://www.jfrog.com/confluence/display/RTF/Centrally+Secure+Passwords).
 
-### Behaviour when the Artifact already exists
+### Behavior when the Artifact already exists
 
 Latest deployed release is always **1.5.6**
 
-Development Version | Version of Next Release
---------------------|-------------------
-  1-SNAPSHOT        |  1.5.7
-  1.0-SNAPSHOT      |  1.5.7
-  1.5.6-SNAPSHOT    |  1.5.7
-  1.5.7-SNAPSHOT    |  1.5.7
-  1.6-SNAPSHOT      |  1.6.0
-  2-SNAPSHOT        |  2.0
-  2.0-SNAPSHOT      |  2.0.0
+| Development Version | Version of Next Release |
+|---------------------|-------------------------|
+| 1-SNAPSHOT          | 1.5.7                   |
+| 1.0-SNAPSHOT        | 1.5.7                   |
+| 1.5.6-SNAPSHOT      | 1.5.7                   |
+| 1.5.7-SNAPSHOT      | 1.5.7                   |
+| 1.6-SNAPSHOT        | 1.6.0                   |
+| 2-SNAPSHOT          | 2.0                     |
+| 2.0-SNAPSHOT        | 2.0.0                   |
 
-### Behaviour when the Artifact does not exist
+### Behavior when the Artifact does not exist
 
 When no version of the Artifact could be found, the latest version is always **0**.
 
-Development Version   | Version of Next Release | Latest Version
-----------------------|-------------------------|---------------
-1.6-SNAPSHOT          | 1.6.0                   | 0
-2-SNAPSHOT            | 2.0                     | 0
-2.0-SNAPSHOT          | 2.0.0                   | 0
-
+| Development Version | Version of Next Release | Latest Version |
+|---------------------|-------------------------|----------------|
+| 1.6-SNAPSHOT        | 1.6.0                   | 0              |
+| 2-SNAPSHOT          | 2.0                     | 0              |
+| 2.0-SNAPSHOT        | 2.0.0                   | 0              |
 
 ### Usage
 
 * Include shared library as `dependency` to `maven-release-plugin`.
 * Set `projectVersionPolicyId` to `ONOArtifactoryVersionPolicy`.
 * Optionally set:
- * `artifactory-version-policy-http`: Base-URL of Artifactory (without trailing slash, defaults to http://repo.jfrog.org/artifactory) 
+ * `artifactory-version-policy-http`: Base-URL of Artifactory (without trailing slash, defaults to https://repo.jfrog.org/artifactory) 
  * `artifactory-version-policy-repositories`: Comma separated list of repositories to search (defaults to: repo1) 
 
 
@@ -139,7 +138,7 @@ Development Version   | Version of Next Release | Latest Version
 * Since 2.6
 * Say you want to use your `src/changes/changes.xml` as leading document while releasing.
 * The topmost release found in `src/changes/changes.xml` will be used as `releaseVersion`.
-* Additionally the [maven-release-plugin arguments](http://maven.apache.org/maven-release/maven-release-plugin/prepare-mojo.html#arguments)
+* Additionally, the [maven-release-plugin arguments](http://maven.apache.org/maven-release/maven-release-plugin/prepare-mojo.html#arguments)
   are extended with `-DONOCurrentVersion=LATEST_FOUND_RELEASE`.
 * The next `developmentVersion` always stays the same until you change it yourself in the source.
 * Include shared library as `dependency` to `maven-release-plugin`.

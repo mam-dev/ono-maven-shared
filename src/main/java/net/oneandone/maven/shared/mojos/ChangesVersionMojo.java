@@ -79,7 +79,7 @@ public class ChangesVersionMojo extends AbstractMojo {
     }
 
     @Override
-    public void execute() throws MojoExecutionException, MojoFailureException {
+    public void execute() throws MojoExecutionException {
         if (!project.isExecutionRoot()) {
             getLog().debug("changes-version: skipping because " + project + " is not execution root");
             return;

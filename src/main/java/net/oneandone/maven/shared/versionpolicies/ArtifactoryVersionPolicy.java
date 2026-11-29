@@ -130,10 +130,8 @@ public class ArtifactoryVersionPolicy implements VersionPolicy, CurrentVersion {
         httpArtifactory = properties.getProperty(ARTIFACTORY_VERSION_POLICY_API, HTTP_ARTIFACTORY);
         artifactoryRepositories = properties.getProperty(ARTIFACTORY_VERSION_POLICY_REPOSITORIES, REPOSITORIES);
         serverId = properties.getProperty(ARTIFACTORY_VERSION_POLICY_SERVER_ID, "");
-        return String.format(
-                        Locale.ENGLISH,
-                        httpArtifactory + "/api/search/latestVersion?g=%s&a=%s&repos=%s",
-                mavenProject.getGroupId(), mavenProject.getArtifactId(), artifactoryRepositories);
+        return "%s/api/search/latestVersion?g=%s&a=%s&repos=%s".formatted(
+                httpArtifactory, mavenProject.getGroupId(), mavenProject.getArtifactId(), artifactoryRepositories);
     }
 
     String fetchBody(URI uri) throws IOException {

@@ -27,8 +27,6 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import java.io.IOException;
 import java.net.URI;
-import java.net.http.HttpRequest;
-import java.util.Properties;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -137,7 +135,7 @@ class ArtifactoryVersionPolicyTest extends AbstractVersionPolicyTestSupport {
 
     @Test
     @DisplayName("Picks up properties for Artifactory")
-    void picksUpPropertiesForArtifactory() throws Exception {
+    void picksUpPropertiesForArtifactory() {
         // given
         final var server = new Server();
         server.setId("private-repo");

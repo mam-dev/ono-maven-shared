@@ -48,12 +48,11 @@ class ArtifactoryVersionPolicyFetchBodyTest extends AbstractVersionPolicyTestSup
     }
 
     @SuppressWarnings("unchecked")
-    private HttpResponse<String> respond(int status, String body) throws Exception {
+    private void respond(int status, String body) throws Exception {
         final var response = (HttpResponse<String>) mock(HttpResponse.class);
         when(response.statusCode()).thenReturn(status);
         when(response.body()).thenReturn(body);
         when(httpClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class))).thenReturn(response);
-        return response;
     }
 
     @Test
