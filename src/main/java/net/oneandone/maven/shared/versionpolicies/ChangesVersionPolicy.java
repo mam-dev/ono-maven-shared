@@ -61,7 +61,7 @@ public class ChangesVersionPolicy implements VersionPolicy, CurrentVersion {
     }
 
     @Override
-    public VersionPolicyResult getReleaseVersion(VersionPolicyRequest request) throws PolicyException, VersionParseException {
+    public VersionPolicyResult getReleaseVersion(VersionPolicyRequest request) throws PolicyException {
         final List<Release> releases = new ChangesReleases(changesXml).getReleases();
         final VersionPolicyResult versionPolicyResult = new VersionPolicyResult();
         versionPolicyResult.setVersion(releases.get(0).getVersion());
@@ -74,7 +74,7 @@ public class ChangesVersionPolicy implements VersionPolicy, CurrentVersion {
     }
 
     @Override
-    public VersionPolicyResult getDevelopmentVersion(VersionPolicyRequest request) throws PolicyException, VersionParseException {
+    public VersionPolicyResult getDevelopmentVersion(VersionPolicyRequest request) {
         final VersionPolicyResult versionPolicyResult = new VersionPolicyResult();
         versionPolicyResult.setVersion(mavenProject.getVersion());
         return versionPolicyResult;

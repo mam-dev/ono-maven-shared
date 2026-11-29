@@ -74,8 +74,7 @@ public class InputVariablesAndAddPreviousVersionPhase extends AbstractReleasePha
     private void addLatestProperty(ReleaseDescriptor releaseDescriptor) {
         final String policyId = releaseDescriptor.getProjectVersionPolicyId();
         final VersionPolicy versionPolicy = versionPolicies.get(policyId);
-        if (versionPolicy instanceof CurrentVersion) {
-            final CurrentVersion currentVersionPolicy = (CurrentVersion) versionPolicy;
+        if (versionPolicy instanceof CurrentVersion currentVersionPolicy) {
             final String currentVersion = currentVersionPolicy.getCurrentVersion();
             final String property = " -DONOArtifactoryVersionPolicy.latest=" + currentVersion;
             releaseDescriptor.setAdditionalArguments(

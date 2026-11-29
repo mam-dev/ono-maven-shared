@@ -64,7 +64,7 @@ public class BuildNumberVersionPolicy implements VersionPolicy {
     }
 
     @Override
-    public VersionPolicyResult getReleaseVersion(VersionPolicyRequest request) throws PolicyException, VersionParseException {
+    public VersionPolicyResult getReleaseVersion(VersionPolicyRequest request) throws VersionParseException {
         final DefaultVersionInfo currentSnapshot = new DefaultVersionInfo(mavenProject.getVersion());
         final VersionPolicyResult result = new VersionPolicyResult();
         result.setVersion(currentSnapshot.getReleaseVersionString() + "." + systemEnv.get(getBuildNumberEnvironmentName()));
@@ -72,7 +72,7 @@ public class BuildNumberVersionPolicy implements VersionPolicy {
     }
 
     @Override
-    public VersionPolicyResult getDevelopmentVersion(VersionPolicyRequest request) throws PolicyException, VersionParseException {
+    public VersionPolicyResult getDevelopmentVersion(VersionPolicyRequest request) {
         final VersionPolicyResult versionPolicyResult = new VersionPolicyResult();
         versionPolicyResult.setVersion(mavenProject.getVersion());
         return versionPolicyResult;

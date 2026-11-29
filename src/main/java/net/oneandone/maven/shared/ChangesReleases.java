@@ -38,19 +38,7 @@ public class ChangesReleases {
     }
 
     public List<Release> getReleases() throws PolicyException {
-        final ChangesXpp3Reader reader = new ChangesXpp3Reader();
-        final ChangesDocument document;
-        try {
-            // do *not* use a Reader here as ChangesXpp3Reader uses clever XML declaration guessing when getting a stream.
-            final FileInputStream in = new FileInputStream(changesXml);
-            try {
-                document = reader.read(in, true);
-            } finally {
-                in.close();
-            }
-        } catch (IOException | XmlPullParserException e) {
-            throw new PolicyException("Could not read changes from " + changesXml, e);
-        }
+        final ChangesDocument document = getChangesDocument();
         final Body body = document.getBody();
         if (body == null) {
             throw new PolicyException("No body found in " + changesXml);
@@ -60,5 +48,16 @@ public class ChangesReleases {
             throw new PolicyException("No releases found in " + changesXml);
         }
         return releases;
+    }
+
+    private ChangesDocument getChangesDocument() throws PolicyException {
+        try {
+            // do *not* use a Reader here as ChangesXpp3Reader uses clever XML declaration guessing when getting a stream.
+            try (FileInputStream in = new FileInputStream(changesXml)) {
+                return new ChangesXpp3Reader().read(in, true);
+            }
+        } catch (IOException | XmlPullParserException e) {
+            throw new PolicyException("Could not read changes from " + changesXml, e);
+        }
     }
 }
