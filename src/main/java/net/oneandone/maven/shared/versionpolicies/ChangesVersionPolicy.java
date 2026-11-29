@@ -16,7 +16,7 @@
 package net.oneandone.maven.shared.versionpolicies;
 
 import net.oneandone.maven.shared.ChangesReleases;
-import net.oneandone.maven.shared.changes.model.Release;
+import org.apache.maven.plugins.changes.model.Release;
 import org.apache.maven.project.MavenProject;
 import org.apache.maven.shared.release.policy.PolicyException;
 import org.apache.maven.shared.release.policy.version.VersionPolicy;

@@ -15,10 +15,10 @@
  */
 package net.oneandone.maven.shared;
 
-import net.oneandone.maven.shared.changes.model.Body;
-import net.oneandone.maven.shared.changes.model.ChangesDocument;
-import net.oneandone.maven.shared.changes.model.Release;
-import net.oneandone.maven.shared.changes.model.io.xpp3.ChangesXpp3Reader;
+import org.apache.maven.plugins.changes.model.Body;
+import org.apache.maven.plugins.changes.model.ChangesDocument;
+import org.apache.maven.plugins.changes.model.Release;
+import org.apache.maven.plugins.changes.model.io.xpp3.ChangesXpp3Reader;
 import org.apache.maven.shared.release.policy.PolicyException;
 import org.codehaus.plexus.util.xml.pull.XmlPullParserException;
 
