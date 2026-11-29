@@ -45,7 +45,7 @@
 
         <!-- dependency versions -->
         <maven-release.version>2.5.3</maven-release.version>
-        <sisu.version>0.9.0.M3</sisu.version>
+        <sisu.version>1.1.2</sisu.version>
         <jakarta.inject.version>2.0.1.MR</jakarta.inject.version>
 
         <!-- plugin versions -->
@@ -56,11 +56,12 @@
         <maven-plugin-plugin.version>3.16.0</maven-plugin-plugin.version>
         <maven-pmd-plugin.version>3.28.0</maven-pmd-plugin.version>
         <maven-surefire-plugin.version>3.6.1</maven-surefire-plugin.version>
-        <modello-maven-plugin.version>1.0.1</modello-maven-plugin.version><!-- cannot upgrade because of MODELLO-254 -->
-        <sisu-maven-plugin.version>0.9.0.M3</sisu-maven-plugin.version>
+        <modello-maven-plugin.version>2.10.0</modello-maven-plugin.version><!-- cannot upgrade because of MODELLO-254 -->
+        <sisu-maven-plugin.version>1.1.2</sisu-maven-plugin.version>
 
 
         <maven.version>3.10.2</maven.version>
+        <maven-jxr-plugin.version>3.6.0</maven-jxr-plugin.version>
     </properties>
 
     <dependencyManagement>
@@ -332,13 +333,29 @@
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-pmd-plugin</artifactId>
                     <version>${maven-pmd-plugin.version}</version>
-                    <configuration>
-                        <excludeRoots>
-                            <excludeRoot>target/generated-sources/modello</excludeRoot>
-                            <excludeRoot>target/generated-sources/annotations</excludeRoot>
-                            <excludeRoot>target/generated-sources/plugin</excludeRoot>
-                        </excludeRoots>
-                    </configuration>
+                    <executions>
+                        <execution>
+                            <id>default-pmd</id>
+                            <phase>verify</phase>
+                            <goals>
+                                <goal>pmd</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jxr-plugin</artifactId>
+                    <version>${maven-jxr-plugin.version}</version>
+                    <executions>
+                        <execution>
+                            <id>default-jxr-no-fork</id>
+                            <phase>verify</phase>
+                            <goals>
+                                <goal>jxr-no-fork</goal>
+                            </goals>
+                        </execution>
+                    </executions>
                 </plugin>
                 <plugin>
                     <groupId>org.jacoco</groupId>
@@ -385,13 +402,23 @@
                 <configuration>
                     <excludes>
                         <exclude>**/HelpMojo.*</exclude>
-                        <exclude>**/net/oneandone/maven/shared/changes/model/**</exclude>
+                        <exclude>**/org/apache/maven/plugins/**</exclude>
                     </excludes>
                 </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jxr-plugin</artifactId>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-pmd-plugin</artifactId>
+                <configuration>
+                    <excludeRoots>
+                        <excludeRoot>src/main/java/org/apache</excludeRoot>
+                        <excludeRoot>target/generated-sources/</excludeRoot>
+                    </excludeRoots>
+                </configuration>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -428,22 +455,15 @@
                             <goal>java</goal>
                             <goal>xpp3-reader</goal>
                             <goal>xpp3-writer</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>default-xsd</id>
-                        <goals>
                             <goal>xsd</goal>
                         </goals>
-                        <configuration>
-                            <outputDirectory>${project.build.outputDirectory}/META-INF/changes/xsd</outputDirectory>
-                        </configuration>
                     </execution>
                 </executions>
                 <configuration>
-                    <useJava5>true</useJava5>
-                    <version>1.0.0</version>
+                    <javaSource>21</javaSource>
+                    <version>2.0.0</version>
                     <models>
+                        <!--outputDirectory>${project.build.outputDirectory}/META-INF/changes/xsd</outputDirectory-->
                         <model>src/main/mdo/changes.mdo</model>
                     </models>
                 </configuration>

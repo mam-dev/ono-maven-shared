@@ -16,7 +16,7 @@
 package net.oneandone.maven.shared.mojos;
 
 import net.oneandone.maven.shared.ChangesReleases;
-import net.oneandone.maven.shared.changes.model.Release;
+import org.apache.maven.plugins.changes.model.Release;
 import org.apache.maven.execution.MavenSession;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
