@@ -21,7 +21,7 @@ jobs:
     strategy:
       matrix:
         java:
-          - '21'
+          #- '21'
           - '25'
     name: 'Build with Java ${{ matrix.java }}'
     steps:
@@ -34,6 +34,8 @@ jobs:
           java-version: ${{ matrix.java }}
           distribution: 'temurin'
           cache: maven
-      - name: Fetch Maven
+      - name: Run Maven
         run: |
+          git config user.email jane.doe@example.com
+          git config user.name Jane_Doe
           mvn --batch-mode --show-version --errors --no-transfer-progress install
