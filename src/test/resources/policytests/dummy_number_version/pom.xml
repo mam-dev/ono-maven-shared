@@ -4,7 +4,7 @@
 
     <groupId>net.oneandone.maven</groupId>
     <artifactId>ono-maven-shared-policy-test</artifactId>
-    <version>1</version>
+    <version>1-SNAPSHot</version>
     <packaging>pom</packaging>
     <scm>
         <developerConnection>scm:git:https://example.com/example-org/my-project.git</developerConnection>

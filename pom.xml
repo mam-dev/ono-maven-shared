@@ -75,6 +75,7 @@
         <maven-gpg-plugin.version>1.5</maven-gpg-plugin.version>
         <junit.version>6.0.1</junit.version>
         <mockito-core.version>5.20.0</mockito-core.version>
+        <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
     </properties>
 
     <dependencyManagement>
@@ -315,14 +316,14 @@
             <testResource>
                 <directory>src/test/resources</directory>
                 <excludes>
-                    <exclude>**/*.pom</exclude>
+                    <exclude>policytests/*/pom.xml</exclude>
                 </excludes>
                 <filtering>false</filtering>
             </testResource>
             <testResource>
-                <directory>src/test/resources/</directory>
+                <directory>src/test/resources</directory>
                 <includes>
-                    <include>**/*.pom</include>
+                    <include>policytests/*/pom.xml</include>
                 </includes>
                 <filtering>true</filtering>
             </testResource>
@@ -477,6 +478,11 @@
                     </executions>
                 </plugin>
                 <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-install-plugin</artifactId>
+                    <version>${maven-install-plugin.version}</version>
+                </plugin>
+                <plugin>
                     <groupId>org.jacoco</groupId>
                     <artifactId>jacoco-maven-plugin</artifactId>
                     <version>${jacoco-maven-plugin.version}</version>
@@ -607,6 +613,19 @@
                 <configuration>
                     <excludePackageNames>net.oneandone.maven.ono_maven_shared.*:org.apache.maven.*</excludePackageNames>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-install-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-install</id>
+                        <phase>pre-integration-test</phase>
+                        <goals>
+                            <goal>install</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

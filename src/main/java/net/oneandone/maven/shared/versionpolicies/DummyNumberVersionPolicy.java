@@ -10,11 +10,12 @@ import org.apache.maven.shared.release.versions.VersionParseException;
 
 @Named("ONODummyNumberVersionPolicy")
 @Singleton
-/// Dummy `VersionPolicy` for integrative tests
+/** Dummy `VersionPolicy` for integrative tests */
 public class DummyNumberVersionPolicy implements VersionPolicy, CurrentVersion {
 
     @Override
     public VersionPolicyResult getReleaseVersion(VersionPolicyRequest request) {
+        System.err.println("%s:%s".formatted(getClass().toString(), request.getVersion()));
         final var versionPolicyResult = new VersionPolicyResult();
         versionPolicyResult.setVersion("9998");
         return versionPolicyResult;

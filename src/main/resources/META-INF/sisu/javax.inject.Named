@@ -2,3 +2,4 @@ net.oneandone.maven.shared.releasephases.InputVariablesAndAddPreviousVersionPhas
 net.oneandone.maven.shared.versionpolicies.ArtifactoryVersionPolicy
 net.oneandone.maven.shared.versionpolicies.BuildNumberVersionPolicy
 net.oneandone.maven.shared.versionpolicies.ChangesVersionPolicy
+net.oneandone.maven.shared.versionpolicies.DummyNumberVersionPolicy

@@ -10,7 +10,7 @@
 
 ## Build requirements
 
-Build and test with JDK 17 or newer. The library is compiled for Java 8 compatibility.
+Build and test with JDK 21 or newer.
 
 ## VersionPolicies
 
