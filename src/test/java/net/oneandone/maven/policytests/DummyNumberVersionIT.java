@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class DummyNumberVersionIT {
-    
+
     @Test
     @EnabledIfEnvironmentVariable(named = "M2_HOME", matches = ".+")
     void testReleaseUpdateVersions() throws Exception {
