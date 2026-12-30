@@ -16,7 +16,8 @@
 package net.oneandone.maven.shared.releasephases;
 
 import net.oneandone.maven.shared.versionpolicies.ArtifactoryVersionPolicy;
-import org.apache.maven.shared.release.config.ReleaseDescriptor;
+import org.apache.maven.shared.release.config.ReleaseDescriptorBuilder;
+import org.apache.maven.shared.release.config.ReleaseDescriptorBuilder.BuilderReleaseDescriptor;
 import org.apache.maven.shared.release.env.ReleaseEnvironment;
 import org.apache.maven.shared.release.phase.ReleasePhase;
 import org.apache.maven.shared.release.policy.version.VersionPolicy;
@@ -41,7 +42,7 @@ class InputVariablesAndAddPreviousVersionPhaseTest {
     @DisplayName("Returns \"nothing\" on execute when projectVersionPolicyId is default")
     void returnsNothingOnExecuteWhenProjectVersionPolicyIdIsDefault() throws Exception {
         // given
-        ReleaseDescriptor releaseDescriptor = new ReleaseDescriptor();
+        BuilderReleaseDescriptor releaseDescriptor = new ReleaseDescriptorBuilder().build();
         releaseDescriptor.setProjectVersionPolicyId("default");
         releaseDescriptor.setAdditionalArguments("nothing");
 
@@ -56,7 +57,7 @@ class InputVariablesAndAddPreviousVersionPhaseTest {
     @DisplayName("Returns \"nothing\" on simulate when projectVersionPolicyId is default")
     void returnsNothingOnSimulateWhenProjectVersionPolicyIdIsDefault() throws Exception {
         // given
-        ReleaseDescriptor releaseDescriptor = new ReleaseDescriptor();
+        BuilderReleaseDescriptor releaseDescriptor = new ReleaseDescriptorBuilder().build();
         releaseDescriptor.setProjectVersionPolicyId("default");
         releaseDescriptor.setAdditionalArguments("nothing");
 
@@ -71,7 +72,7 @@ class InputVariablesAndAddPreviousVersionPhaseTest {
     @DisplayName("Returns \"nothing -DONOArtifactoryVersionPolicy.latest=1.5.6\" on execute when projectVersionPolicyId is ONOArtifactoryVersionPolicy")
     void returnsNothingWithLatestPropertyOnExecuteForArtifactoryPolicy() throws Exception {
         // given
-        ReleaseDescriptor releaseDescriptor = new ReleaseDescriptor();
+        BuilderReleaseDescriptor releaseDescriptor = new ReleaseDescriptorBuilder().build();
         releaseDescriptor.setProjectVersionPolicyId("ONOArtifactoryVersionPolicy");
         releaseDescriptor.setAdditionalArguments("nothing");
         ArtifactoryVersionPolicy mockedVersionPolicy = mock(ArtifactoryVersionPolicy.class);

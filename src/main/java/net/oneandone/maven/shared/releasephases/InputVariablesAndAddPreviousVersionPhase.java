@@ -21,6 +21,7 @@ import org.apache.maven.shared.release.ReleaseExecutionException;
 import org.apache.maven.shared.release.ReleaseFailureException;
 import org.apache.maven.shared.release.ReleaseResult;
 import org.apache.maven.shared.release.config.ReleaseDescriptor;
+import org.apache.maven.shared.release.config.ReleaseDescriptorBuilder.BuilderReleaseDescriptor;
 import org.apache.maven.shared.release.env.ReleaseEnvironment;
 import org.apache.maven.shared.release.phase.AbstractReleasePhase;
 import org.apache.maven.shared.release.phase.ReleasePhase;
@@ -74,11 +75,14 @@ public class InputVariablesAndAddPreviousVersionPhase extends AbstractReleasePha
     private void addLatestProperty(ReleaseDescriptor releaseDescriptor) {
         final String policyId = releaseDescriptor.getProjectVersionPolicyId();
         final VersionPolicy versionPolicy = versionPolicies.get(policyId);
-        if (versionPolicy instanceof CurrentVersion currentVersionPolicy) {
+        if (versionPolicy instanceof CurrentVersion currentVersionPolicy
+                && releaseDescriptor instanceof BuilderReleaseDescriptor mutableDescriptor) {
             final String currentVersion = currentVersionPolicy.getCurrentVersion();
-            final String property = " -DONOArtifactoryVersionPolicy.latest=" + currentVersion;
-            releaseDescriptor.setAdditionalArguments(
-                    releaseDescriptor.getAdditionalArguments() + property + " -DONOCurrentVersion=" + currentVersion);
+            final String additionalArguments = releaseDescriptor.getAdditionalArguments();
+            mutableDescriptor.setAdditionalArguments(
+                    (additionalArguments == null ? "" : additionalArguments)
+                            + " -DONOArtifactoryVersionPolicy.latest=" + currentVersion
+                            + " -DONOCurrentVersion=" + currentVersion);
         }
     }
 }

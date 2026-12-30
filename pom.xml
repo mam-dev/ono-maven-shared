@@ -50,7 +50,7 @@
         <findbugs-maven-plugin.excludeFilterFile>src/conf/findbugs-exclude.xml</findbugs-maven-plugin.excludeFilterFile>
 
         <!-- dependency versions -->
-        <maven-release.version>2.5.3</maven-release.version>
+        <maven-release.version>3.3.1</maven-release.version>
         <sisu.version>1.1.2</sisu.version>
 
         <!-- plugin versions -->
@@ -136,29 +136,14 @@
                 <version>${maven-release.version}</version>
             </dependency>
             <dependency>
-                <groupId>org.apache.maven.scm</groupId>
-                <artifactId>maven-scm-api</artifactId>
-                <version>1.9.4</version>
-            </dependency>
-            <dependency>
-                <groupId>org.apache.maven.shared</groupId>
-                <artifactId>maven-shared-utils</artifactId>
-                <version>0.7</version>
-            </dependency>
-            <dependency>
                 <groupId>org.codehaus.plexus</groupId>
                 <artifactId>plexus-container-default</artifactId>
                 <version>1.0-alpha-9-stable-1</version>
             </dependency>
             <dependency>
                 <groupId>org.codehaus.plexus</groupId>
-                <artifactId>plexus-interpolation</artifactId>
-                <version>1.14</version>
-            </dependency>
-            <dependency>
-                <groupId>org.codehaus.plexus</groupId>
                 <artifactId>plexus-utils</artifactId>
-                <version>3.0.22</version>
+                <version>4.0.2</version>
             </dependency>
             <dependency>
                 <groupId>org.eclipse.aether</groupId>
@@ -215,10 +200,6 @@
                     <artifactId>plexus-container-default</artifactId>
                 </exclusion>
             </exclusions>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.maven.shared</groupId>
-            <artifactId>maven-shared-utils</artifactId>
         </dependency>
         <dependency>
             <groupId>org.codehaus.plexus</groupId>
