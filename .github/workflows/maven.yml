@@ -21,7 +21,7 @@ jobs:
     strategy:
       matrix:
         java:
-          #- '21'
+          - '21'
           - '25'
     name: 'Build with Java ${{ matrix.java }}'
     steps:
@@ -36,6 +36,7 @@ jobs:
           cache: maven
       - name: Run Maven
         run: |
+          # release:prepare runs git tag in the invoker test and requires name and email
           git config user.email jane.doe@example.com
           git config user.name Jane_Doe
           mvn --batch-mode --show-version --errors --no-transfer-progress install
